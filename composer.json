@@ -1,0 +1,29 @@
+{
+    "name": "nimbus/laravel",
+    "description": "Nimbus - Distributed SSR and CRUD for Laravel",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Nimbus\\Laravel\\": "src/"
+        },
+        "files": ["src/helpers.php"]
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^11.0|^12.0",
+        "illuminate/http": "^11.0|^12.0",
+        "guzzlehttp/guzzle": "^7.8",
+        "firebase/php-jwt": "^6.10"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Nimbus\\Laravel\\NimbusServiceProvider"
+            ],
+            "aliases": {
+                "Nimbus": "Nimbus\\Laravel\\Facades\\Nimbus"
+            }
+        }
+    }
+}
