@@ -34,20 +34,16 @@ class NimbusResponse implements Responsable
             ]);
         }
 
-        // Remote content for browser: render in RemotePage with Inertia
+        // Remote content: use Inertia with RemotePage wrapper
         if ($this->source === 'remote' && function_exists('inertia')) {
-            // Return the Inertia response directly
-            $inertiaResponse = inertia('RemotePage', [
+            return inertia('RemotePage', [
                 'remoteHtml' => is_string($this->data) ? $this->data : '',
                 'remoteError' => $this->meta['error'] ?? null,
                 'component' => $this->component,
-            ]);
-            
-            // Convert to HTTP response via Inertia's own toResponse
-            return $inertiaResponse->toResponse($request);
+            ])->toResponse($request);
         }
 
-        // Local component: use Inertia
+        // Local content: use Inertia directly
         if ($this->source === 'local' && function_exists('inertia')) {
             $inertiaResponse = inertia($this->component, is_array($this->data) ? $this->data : ['data' => $this->data]);
             return $inertiaResponse->toResponse($request);

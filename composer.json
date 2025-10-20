@@ -1,5 +1,5 @@
 {
-    "name": "nimbus/laravel",
+    "name": "alegiac/nimbus-laravel",
     "description": "Nimbus - Distributed SSR and CRUD for Laravel",
     "type": "library",
     "license": "MIT",

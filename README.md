@@ -72,9 +72,14 @@ Route::nimbusResource('customers', CustomerController::class);
 ## Features
 
 ✅ Distributed SSR (stream, snapshot, CSR)
+
 ✅ Federated CRUD with validation
+
 ✅ JWT auth with scopes
+
 ✅ Cache with SWR
+
 ✅ Vue + React + Svelte support
+
 ✅ Drop-in Inertia replacement
 
