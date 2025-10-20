@@ -1,0 +1,39 @@
+name: Auto Tag
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get latest tag
+        id: get_tag
+        run: |
+          tag=$(git describe --tags --abbrev=0 || echo "v0.0.0")
+          echo "latest=$tag" >> $GITHUB_OUTPUT
+
+      - name: Bump patch version
+        id: bump
+        run: |
+          latest="${{ steps.get_tag.outputs.latest }}"
+          base=${latest#v}
+          IFS='.' read -r major minor patch <<< "$base"
+          patch=$((patch+1))
+          next="v$major.$minor.$patch"
+          echo "next=$next" >> $GITHUB_OUTPUT
+
+      - name: Create tag
+        run: |
+          next="${{ steps.bump.outputs.next }}"
+          git tag "$next"
+          git push origin "$next"
